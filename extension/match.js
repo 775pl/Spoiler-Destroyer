@@ -4,16 +4,26 @@ function normalizeTitle(value) {
 }
 
 function makeMatcher(titles, extras = {}) {
-  const keys = titles.flatMap(title => [
+  const terms = titles.flatMap(title => [
     title, ...relatedTerms(title), ...(extras["@" + normalizeTitle(title)] || [])
-  ]).map(normalizeTitle).filter(Boolean).map(key => " " + key + " ");
+  ]).map(normalizeTitle).filter(Boolean);
+  const keys = [...new Set(terms)].map(key => " " + key + " ");
+  // A first name alone is ambiguous. Require a second name or a plot cue.
+  const firstNames = new Set(terms.slice().filter(term =>
+    term.includes(" ") && !titles.some(t => normalizeTitle(t) === term)
+  ).map(term => term.split(" ")[0]).filter(name =>
+    name.length >= 4 && !["lord","the","house","monde","joueur","player","dark","game","front","king","chapeau","attack","titre","star","terre","marcheurs"].includes(name)
+  ));
+  const cue = /\b(?:spoilers?|meurt|mort|morte|survit|tue|trahit|revient|finale?|saison|episode|dies|death|killed|kills|survives|ending|season|s\d{1,2}e\d{1,3})\b/;
   for (const key of [...keys]) {
     const compact = key.trim().replaceAll(" ", "");
     if (compact.length >= 5 && compact !== key.trim()) keys.push(" " + compact + " ");
   }
   return text => {
     const words = " " + normalizeTitle(text) + " ";
-    return keys.some(key => words.includes(key));
+    if (keys.some(key => words.includes(key))) return true;
+    const names = new Set(words.split(" ").filter(word => firstNames.has(word)));
+    return names.size >= 2 || (names.size === 1 && cue.test(words));
   };
 }
 // Titres équivalents | noms et expressions associés, sans détails de l’intrigue.

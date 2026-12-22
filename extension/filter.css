@@ -1,5 +1,5 @@
 .sd-anchor { position:relative!important }
-.sd-mask, .sd-mask * { visibility:hidden!important }
+.sd-mask:where(:not(.sd-reddit)), .sd-mask:where(:not(.sd-reddit)) * { visibility:hidden!important }
 .sd-mask > sd-cover {
   all:initial!important;
   display:block!important;
@@ -11,3 +11,22 @@
   pointer-events:auto!important;
 }
 sd-cover { display:none!important }
+.sd-reddit { anchor-name:var(--sd-ref)!important }
+.sd-reddit.sd-mask { opacity:0!important; pointer-events:none!important }
+sd-cover.sd-floating {
+  all:initial!important;
+  display:block!important;
+  position:absolute!important;
+  position-anchor:var(--sd-ref)!important;
+  top:anchor(top)!important;
+  left:anchor(left)!important;
+  width:anchor-size(width)!important;
+  height:anchor-size(height)!important;
+  position-visibility:always!important;
+  overflow:hidden!important;
+  z-index:999!important;
+  border-radius:12px!important;
+}
+sd-cover.sd-preview {opacity:0!important}
+
+
