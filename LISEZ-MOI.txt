@@ -1,0 +1,14 @@
+# Spoiler Destroyer
+
+Dans Chrome, ouvre chrome://extensions et active le mode développeur.
+Clique sur « Charger l’extension non empaquetée » et sélectionne le dossier extension qui contient manifest.json. Si tu utilises le ZIP, extrais-le d’abord et garde le dossier en place.
+Actualise les pages déjà ouvertes puis épingle le petit fantôme depuis le menu Extensions.
+
+Ajoute un titre avec + ou Entrée. Ajoute aussi les titres traduits ou les abréviations que tu veux surveiller. La casse, les accents et la ponctuation sont ignorés. Toute mention peut être masquée, même une critique sans spoiler.
+
+Survole le masque une seconde pour lire temporairement ou clique pour révéler le passage jusqu’au rechargement. Le survol est désactivable.
+
+Chrome demande l’accès aux pages pour filtrer le texte des sites HTTP et HTTPS. Le filtrage se fait localement. Seule la recherche facultative de personnages transmet le titre et le numéro de la série à TVmaze. Les réglages sont conservés dans le profil Chrome. Images, pistes audio, vidéos et pages internes de Chrome ne sont pas analysées. Certains sites utilisent des structures de page que le filtre peut manquer.
+Version 1.1 — Les personnages et lieux de 20 univers sont reconnus localement. Clique sur un titre enregistré pour ajouter des expressions séparées par des virgules. Les associations automatiques peuvent aussi masquer des homonymes. Le filtre couvre les cartes YouTube reconnues, miniature comprise, et les paragraphes directement sous un titre correspondant. Les images seules ne sont pas interprétées.
+
+Version 1.2 — Clique sur le titre puis sur « Chercher les personnages ». Choisis la série, vérifie les noms et enregistre. Données de distribution TVmaze (https://www.tvmaze.com/), sous licence CC BY-SA.

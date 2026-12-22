@@ -1,0 +1,13 @@
+.sd-anchor { position:relative!important }
+.sd-mask, .sd-mask * { visibility:hidden!important }
+.sd-mask > sd-cover {
+  all:initial!important;
+  display:block!important;
+  visibility:visible!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:2147483646!important;
+  min-height:18px!important;
+  pointer-events:auto!important;
+}
+sd-cover { display:none!important }
